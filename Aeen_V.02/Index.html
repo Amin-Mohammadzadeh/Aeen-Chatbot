@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چت‌بات آیین - آموزش و پرورش</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Vazir', sans-serif;
+            background: linear-gradient(-45deg, #7b1fa2, #9c27b0, #ab47bc, #d81b60);
+            background-size: 600% 600%;
+            animation: gradient 12s ease infinite;
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600"%3E%3Cg fill="none" stroke="%23ffffff" stroke-opacity="0.4" stroke-width="2"%3E%3Ccircle cx="800" cy="800" r="50" stroke-dasharray="10,5"/%3E%3Ccircle cx="800" cy="800" r="100" stroke-dasharray="15,10"/%3E%3Ccircle cx="800" cy="800" r="150" stroke-dasharray="20,15"/%3E%3Ccircle cx="800" cy="800" r="200" stroke-dasharray="25,20"/%3E%3Ccircle cx="800" cy="800" r="250" stroke-dasharray="30,25"/%3E%3Cpath d="M800 100 L900 200 M800 1500 L900 1400 M100 800 L200 900 M1500 800 L1400 900 M400 400 L500 500 M1200 1200 L1100 1100 M400 1200 L500 1100 M1200 400 L1100 500" stroke-opacity="0.5"/%3E%3Cpath d="M600 300 L700 400 M1000 1300 L1100 1200 M300 600 L400 700 M1300 1000 L1200 900" stroke-opacity="0.6" stroke-width="1.5"/%3E%3Cg transform="translate(300, 300)"%3E%3Ccircle cx="50" cy="50" r="30" stroke-opacity="0.6"/%3E%3C/g%3E%3Cg transform="translate(1300, 1300)"%3E%3Ccircle cx="50" cy="50" r="30" stroke-opacity="0.6"/%3E%3C/g%3E%3Cg transform="translate(300, 1300)"%3E%3Ccircle cx="50" cy="50" r="25" stroke-opacity="0.7"/%3E%3C/g%3E%3Cg transform="translate(1300, 300)"%3E%3Ccircle cx="50" cy="50" r="25" stroke-opacity="0.7"/%3E%3C/g%3E%3Cg transform="translate(800, 300)"%3E%3Ccircle cx="50" cy="50" r="20" stroke-opacity="0.8"/%3E%3C/g%3E%3Cg transform="translate(800, 1300)"%3E%3Ccircle cx="50" cy="50" r="20" stroke-opacity="0.8"/%3E%3C/g%3E%3Cg transform="translate(500, 500)"%3E%3Ccircle cx="40" cy="40" r="15" stroke-opacity="0.9"/%3E%3C/g%3E%3Cg transform="translate(1100, 1100)"%3E%3Ccircle cx="40" cy="40" r="15" stroke-opacity="0.9"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+            background-size: 60%;
+            animation: pulse 5s ease infinite, move 15s linear infinite, rotate 25s linear infinite;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes move {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 1600px 1600px;
+            }
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .chat-container {
+            background: rgba(255, 255, 255, 0.95);
+            scrollbar-width: thin;
+            scrollbar-color: #34d399 #f3f4f6;
+        }
+
+        .chat-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-container::-webkit-scrollbar-track {
+            background: #f3f4f6;
+            border-radius: 10px;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: #34d399;
+            border-radius: 10px;
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            border-radius: 20px 5px 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        .user-message:hover {
+            transform: translateY(-2px);
+        }
+
+        .bot-message {
+            background: #ffffff;
+            border-radius: 5px 20px 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .bot-message:hover {
+            transform: translateY(-2px);
+        }
+
+        .bot-message p {
+            text-align: justify;
+        }
+
+        .bot-message ol {
+            list-style-type: persian;
+            padding-right: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .bot-message li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .bot-message li ul {
+            list-style-type: disc;
+            padding-right: 1.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .bot-message li ul li {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .dark .bot-message li ul li {
+            color: #9ca3af;
+        }
+
+        .typing-indicator span {
+            animation: bounce 1.2s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+
+            30% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .send-btn {
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+            background: #059669;
+        }
+
+        .theme-toggle {
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+
+        .icon-spacing {
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .dark body {
+            background: linear-gradient(-45deg, #4a0072, #6a1b9a, #8e24aa, #ad1457);
+            background-size: 600% 600%;
+            animation: gradient 12s ease infinite;
+        }
+
+        .dark body::before {
+            background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600"%3E%3Cg fill="none" stroke="%23ffffff" stroke-opacity="0.4" stroke-width="2"%3E%3Ccircle cx="800" cy="800" r="50" stroke-dasharray="10,5"/%3E%3Ccircle cx="800" cy="800" r="100" stroke-dasharray="15,10"/%3E%3Ccircle cx="800" cy="800" r="150" stroke-dasharray="20,15"/%3E%3Ccircle cx="800" cy="800" r="200" stroke-dasharray="25,20"/%3E%3Ccircle cx="800" cy="800" r="250" stroke-dasharray="30,25"/%3E%3Cpath d="M800 100 L900 200 M800 1500 L900 1400 M100 800 L200 900 M1500 800 L1400 900 M400 400 L500 500 M1200 1200 L1100 1100 M400 1200 L500 1100 M1200 400 L1100 500" stroke-opacity="0.5"/%3E%3Cpath d="M600 300 L700 400 M1000 1300 L1100 1200 M300 600 L400 700 M1300 1000 L1200 900" stroke-opacity="0.6" stroke-width="1.5"/%3E%3Cg transform="translate(300, 300)"%3E%3Ccircle cx="50" cy="50" r="30" stroke-opacity="0.6"/%3E%3C/g%3E%3Cg transform="translate(1300, 1300)"%3E%3Ccircle cx="50" cy="50" r="30" stroke-opacity="0.6"/%3E%3C/g%3E%3Cg transform="translate(300, 1300)"%3E%3Ccircle cx="50" cy="50" r="25" stroke-opacity="0.7"/%3E%3C/g%3E%3Cg transform="translate(1300, 300)"%3E%3Ccircle cx="50" cy="50" r="25" stroke-opacity="0.7"/%3E%3C/g%3E%3Cg transform="translate(800, 300)"%3E%3Ccircle cx="50" cy="50" r="20" stroke-opacity="0.8"/%3E%3C/g%3E%3Cg transform="translate(800, 1300)"%3E%3Ccircle cx="50" cy="50" r="20" stroke-opacity="0.8"/%3E%3C/g%3E%3Cg transform="translate(500, 500)"%3E%3Ccircle cx="40" cy="40" r="15" stroke-opacity="0.9"/%3E%3C/g%3E%3Cg transform="translate(1100, 1100)"%3E%3Ccircle cx="40" cy="40" r="15" stroke-opacity="0.9"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+            background-size: 60%;
+            animation: pulse 5s ease infinite, move 15s linear infinite, rotate 25s linear infinite;
+            opacity: 0.8;
+        }
+
+        .dark .chat-container {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .dark .chat-container::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        .dark .chat-container::-webkit-scrollbar-thumb {
+            background: #34d399;
+        }
+
+        .dark .bot-message {
+            background: #1f2937;
+            color: #e5e7eb;
+        }
+
+        .dark .user-message {
+            background: linear-gradient(135deg, #2dd4bf 0%, #059669 100%);
+        }
+
+        .dark .input-container {
+            background: #0f172a;
+            border-top: 1px solid #3b82f6;
+        }
+
+        .dark .input-container input {
+            background: #0f172a;
+            color: #e5e7eb;
+            border-color: #3b82f6;
+        }
+
+        .dark .input-container input::placeholder {
+            color: #9ca3af;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                background: linear-gradient(-45deg, #7b1fa2, #9c27b0, #ab47bc, #d81b60);
+                background-size: 600% 600%;
+                animation: gradient 12s ease infinite;
+            }
+
+            body::before {
+                background-size: 80%;
+            }
+
+            .dark body {
+                background: linear-gradient(-45deg, #4a0072, #6a1b9a, #8e24aa, #ad1457);
+                background-size: 600% 600%;
+                animation: gradient 12s ease infinite;
+            }
+
+            .chat-container {
+                padding: 1rem;
+            }
+
+            .user-message,
+            .bot-message {
+                max-width: 90%;
+            }
+
+            .header-title {
+                font-size: 1rem;
+            }
+
+            .header-subtitle {
+                font-size: 0.75rem;
+            }
+
+            .input-container {
+                padding: 0.5rem;
+            }
+
+            .input-container input {
+                padding: 0.75rem;
+            }
+
+            .main-container {
+                border-radius: 0;
+                height: 100vh;
+                width: 100vw;
+                max-width: none;
+                background: rgba(255, 255, 255, 0.95);
+            }
+
+            .dark .main-container {
+                background: rgba(15, 23, 42, 0.95);
+            }
+        }
+
+        .footer {
+            background: #f0fff4;
+            color: #1f2937;
+            text-align: center;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .dark .footer {
+            background: #0f172a;
+            color: #e5e7eb;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center p-0 sm:p-4">
+    <div
+        class="main-container flex flex-col h-[95vh] sm:h-[90vh] w-full max-w-3xl bg-white/95 dark:bg-gray-900/95 rounded-2xl sm:rounded-2xl shadow-2xl sm:shadow-2xl overflow-hidden">
+        <header class="bg-gradient-to-r from-green-500 to-blue-500 text-white p-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+                    <img src="Assets/Aeen-Logo.png" alt="Aeen Logo" class="w-10 h-10 object-contain">
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold header-title">آیین - دستیار هوشمند آموزش و پرورش</h1>
+                    <p class="text-xs sm:text-sm text-blue-100 header-subtitle">پاسخگوی سؤالات شما </p>
+                </div>
+            </div>
+            <button id="themeToggle" class="p-2 rounded-full hover:bg-white/20 theme-toggle">
+                <i class="fas fa-moon text-white text-lg icon-spacing"></i>
+            </button>
+        </header>
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 chat-container" id="chatBox">
+            <div class="flex justify-end animate-slide-in">
+                <div class="bot-message p-4 sm:p-5 max-w-[90%] sm:max-w-md">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-robot text-green-600 dark:text-blue-400 icon-spacing"></i>
+                        <span class="font-bold text-green-600 dark:text-blue-400">آیین</span>
+                    </div>
+                    <p>سلام! 🌟 من آیین، دستیار هوشمند آموزش و پرورش هستم. آماده‌ام تا به سؤالات شما درباره
+                        شیوه‌نامه‌های آموزشی پاسخ بدم. درباره وظایف مدیر مدرسه، پرونده‌های تحصیلی، یا هر موضوع دیگه‌ای
+                        سؤالی دارید؟ از کجا شروع کنیم؟</p>
+                    <div class="text-xs text-gray-500 dark:text-gray-400 mt-3 text-left">
+                        اکنون
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end animate-slide-in">
+                <div class="bot-message p-4 sm:p-5 max-w-[90%] sm:max-w-md">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-robot text-green-600 dark:text-blue-400 icon-spacing"></i>
+                        <span class="font-bold text-green-600 dark:text-blue-400">آیین</span>
+                    </div>
+                    <p>
+                        <strong>فهرست موضوعات تحت پوشش:</strong>
+                    <ol>
+                        <li>کلیات آیین‌نامه و اصول حاکم
+                            <ul>
+                                <li>اهداف اصلی آیین‌نامه ساماندهی وظایف و اختیارات کمیسیون‌های خاص</li>
+                                <li>اصول و مبانی حاکم بر آیین‌نامه</li>
+                                <li>جایگاه مدرسه و شورای مدرسه در تصمیم‌گیری‌ها</li>
+                                <ul>
+                                    <li>نمونه سؤال: «هدف اصلی آیین‌نامه ساماندهی وظایف و اختیارات کمیسیون‌های خاص چیست؟»
+                                    </li>
+                                </ul>
+                            </ul>
+                        </li>
+                        <li>ترکیب و ساختار کمیسیون‌ها
+                            <ul>
+                                <li>ترکیب اعضای کمیسیون خاص استان</li>
+                                <li>ترکیب اعضای کمیسیون خاص مناطق و نواحی</li>
+                                <li>ترکیب اعضای کمیسیون خاص مدارس خارج از کشور</li>
+                                <li>مدت عضویت و نحوه ابلاغ اعضا</li>
+                                <li>رسمیت جلسات و شرایط تصمیم‌گیری</li>
+                                <ul>
+                                    <li>نمونه سؤال: «ترکیب اعضای کمیسیون خاص استان چگونه است؟»</li>
+                                </ul>
+                            </ul>
+                        </li>
+                        <li>وظایف و اختیارات کمیسیون‌ها
+                            <ul>
+                                <li>اختیارات در ثبت‌نام دانش‌آموزان با شرایط خاص (صغر سن، کبر سن، وقفه تحصیلی، انتقالی و
+                                    ...)</li>
+                                <li>اختیارات در برگزاری امتحانات (داخلی، نهایی، مجدد، پیش از موعد، خارج از مدرسه و ...)
+                                </li>
+                                <li>اختیارات در تغییر رشته و جهش تحصیلی</li>
+                                <li>صدور مجوز برای دانش‌آموزان استثنایی و کم‌توان ذهنی</li>
+                                <li>تصمیم‌گیری در مورد حذف یا اصلاح سوابق و نمرات</li>
+                                <ul>
+                                    <li>نمونه سؤال: «وظایف آیین نامه کمیسیون های خاص را بگو.»</li>
+                                </ul>
+                            </ul>
+                        </li>
+                        <li>شرایط ویژه دانش‌آموزان
+                            <ul>
+                                <li>دانش‌آموزان بیمار یا دارای شرایط پزشکی خاص</li>
+                                <li>دانش‌آموزان استثنایی (کم‌توان ذهنی، جسمانی، دارای معلولیت و ...)</li>
+                                <li>دانش‌آموزان نخبه (المپیادها، جشنواره‌ها، مسابقات)</li>
+                                <li>دانش‌آموزان بدون شناسنامه یا فاقد مدارک هویتی کامل</li>
+                                <ul>
+                                    <li>نمونه سؤال: «مجوز ثبت‌نام در نزدیک‌ترین مدرسه استثنایی و ادامه تحصیل در مدرسه عادی
+                                        برای چه کسانی است؟»</li>
+                                </ul>
+                            </ul>
+                        </li>
+                        <li>امور تحصیلی و امتحانات
+                            <ul>
+                                <li>مجوز حضور در امتحانات شهریور و دی‌ماه</li>
+                                <li>شرایط برگزاری امتحانات مجدد و تعیین پایه</li>
+                                <li>مقررات جهش تحصیلی (ابتدایی، متوسطه اول، متوسطه دوم)</li>
+                                <li>شرایط تغییر رشته در شاخه‌های نظری، فنی‌وحرفه‌ای و کاردانش</li>
+                                <li>نحوه اصلاح و حذف نمرات و کارنامه‌ها</li>
+                                <ul>
+                                    <li>نمونه سؤال: «شرایط صدور مجوز شرکت در آزمون جهش تحصیلی (پایه یازدهم) چیست؟»</li>
+                                </ul>
+                            </ul>
+                        </li>
+                        <li>وظایف شورای مدرسه
+                            <ul>
+                                <li>نقش شورای مدرسه در تصمیم‌گیری درباره پرونده‌های تحصیلی</li>
+                                <li>اختیارات شورای مدرسه در صدور مجوز ثبت‌نام و امتحانات</li>
+                                <li>بررسی پرونده‌ها و ارسال به کمیسیون‌های بالاتر در صورت نیاز</li>
+                                <ul>
+                                    <li>نمونه سؤال: «وظایف شورای مدرسه علاوه بر موارد مندرج در آیین‌نامه اجرایی مدارس چیست؟»</li>
+                                </ul>
+                            </ul>
+                        </li>
+                        <li>فرایند بررسی و رسیدگی به پرونده‌ها
+                            <ul>
+                                <li>روند بررسی پرونده‌ها از مدرسه تا شورای عالی آموزش و پرورش</li>
+                                <li>زمان‌بندی رسیدگی به پرونده‌ها</li>
+                                <li>شرایط اعتراض به آرای صادره و مرجع رسیدگی</li>
+                                <li>شیوه تنظیم و بایگانی صورت‌جلسات و آرای کمیسیون‌ها</li>
+                                <li>مدت نگهداری اسناد و مدارک</li>
+                                <ul>
+                                    <li>نمونه سؤال: «روند بررسی پرونده دانش آموزان چگونه است؟»</li>
+                                </ul>
+                            </ul>
+                        </li>
+                        <li>نظارت و اجرا
+                            <ul>
+                                <li>نهادهای مسئول نظارت بر حسن اجرای آیین‌نامه‌ها</li>
+                                <li>وظایف دبیرخانه شورای عالی آموزش و پرورش</li>
+                                <li>گزارش‌دهی استان‌ها و مناطق درباره عملکرد کمیسیون‌ها</li>
+                                <li>اعتبار آرای کمیسیون‌ها و شرایط اجرای آن‌ها</li>
+                                <ul>
+                                    <li>نمونه سؤال: «نظارت بر حسن اجرای مصوبه بر عهده کیست؟»</li>
+                                </ul>
+                            </ul>
+                        </li>
+                    </ol>
+                    </p>
+                    <div class="text-xs text-gray-500 dark:text-gray-400 mt-3 text-left">
+                        اکنون
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div
+            class="p-2 sm:p-4 input-container border-t border-gray-200 dark:border-blue-600 bg-gray-50/95 dark:bg-gray-900/95">
+            <div class="flex items-center">
+                <input type="text" id="userInput" placeholder="سؤالی درباره شیوه‌نامه‌های آموزشی بپرسید..."
+                    class="flex-1 p-3 sm:p-4 bg-white dark:bg-gray-900 border border-gray-300 dark:border-blue-600 rounded-full focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-blue-500 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 text-sm sm:text-base">
+                <button id="sendButton"
+                    class="mr-3 bg-green-600 dark:bg-blue-600 text-white p-3 sm:p-4 rounded-full send-btn hover:bg-green-700 dark:hover:bg-blue-700">
+                    <i class="fas fa-arrow-left h-5 w-5 sm:h-6 sm:w-6 icon-spacing"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendButton = document.getElementById('sendButton');
+        const typingIndicator = document.getElementById('typingIndicator') || createTypingIndicator();
+        const themeToggle = document.getElementById('themeToggle');
+
+        function createTypingIndicator() {
+            const div = document.createElement('div');
+            div.id = 'typingIndicator';
+            div.className = 'flex justify-end hidden';
+            div.innerHTML = `
+                <div class="bot-message p-4 sm:p-5 max-w-[90%] sm:max-w-md typing-indicator">
+                    <div class="flex space-x-3 space-x-reverse pr-3">
+                        <span class="w-3 h-3 bg-green-400 dark:bg-blue-400 rounded-full"></span>
+                        <span class="w-3 h-3 bg-green-400 dark:bg-blue-400 rounded-full"></span>
+                        <span class="w-3 h-3 bg-green-400 dark:bg-blue-400 rounded-full"></span>
+                    </div>
+                </div>`;
+            chatBox.appendChild(div);
+            return div;
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            themeToggle.innerHTML = isDark
+                ? `<i class="fas fa-sun text-white text-lg icon-spacing"></i>`
+                : `<i class="fas fa-moon text-white text-lg icon-spacing"></i>`;
+        });
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes slide-in {
+                from { transform: translateX(100px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            .animate-slide-in {
+                animation: slide-in 0.4s ease-out;
+            }
+        `;
+        document.head.appendChild(style);
+
+        function addMessage(message, isUser) {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex ${isUser ? 'justify-start' : 'justify-end'} animate-slide-in`;
+            const bubble = document.createElement('div');
+            bubble.className = isUser
+                ? 'user-message p-4 sm:p-5 max-w-[90%] sm:max-w-md text-white'
+                : 'bot-message p-4 sm:p-5 max-w-[90%] sm:max-w-md';
+            bubble.innerHTML = isUser
+                ? `<p class="text-sm sm:text-base">${message}</p>
+                   <div class="text-xs text-blue-100 mt-3 text-left">
+                       ${timeString}
+                   </div>`
+                : `<div class="flex items-center mb-2">
+                       <i class="fas fa-robot text-green-600 dark:text-blue-400 icon-spacing"></i>
+                       <span class="font-bold text-green-600 dark:text-blue-400">آیین</span>
+                   </div>
+                   <p class="text-sm sm:text-base">${message}</p>
+                   <div class="text-xs text-gray-500 dark:text-gray-400 mt-3 text-left">
+                       ${timeString}
+                   </div>`;
+            messageDiv.appendChild(bubble);
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            typingIndicator.classList.remove('hidden');
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            typingIndicator.classList.add('hidden');
+        }
+
+        async function handleSend() {
+            const message = userInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                userInput.value = '';
+                showTypingIndicator();
+                try {
+                    const res = await fetch(`http://127.0.0.1:8000/ask?query=${encodeURIComponent(message)}`);
+                    const data = await res.json();
+                    hideTypingIndicator();
+                    addMessage(data.answer, false);
+                } catch (error) {
+                    hideTypingIndicator();
+                    addMessage("خطایی رخ داد. لطفاً دوباره تلاش کنید.", false);
+                }
+            }
+                if (data.image_url) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'flex justify-end animate-slide-in';
+                messageDiv.innerHTML = `
+                    <div class="bot-message p-4 sm:p-5 max-w-[90%] sm:max-w-md">
+                        <img src="${data.image_url}" alt="نمونه برگ" 
+                            class="mt-2 rounded-lg shadow-lg max-w-xs">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mt-3 text-left">
+                            ${timeString}
+                        </div>
+                    </div>
+                `;
+                chatBox.appendChild(messageDiv);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+        }
+
+        sendButton.addEventListener('click', handleSend);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleSend();
+            }
+        });
+    </script>
+</body>
+
+</html>
